@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe 3D</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- ===================== PANTALLA: MENU ===================== -->
+  <section id="pantalla-menu" class="pantalla">
+    <h1>Tic Tac Toe 3D</h1>
+
+    <div class="caja">
+      <label for="input-nombre">Tu nombre</label>
+      <input id="input-nombre" type="text" maxlength="20" placeholder="Jugador">
+
+      <div class="separador"></div>
+
+      <button id="btn-crear" class="boton-accion">Crear Sala</button>
+
+      <div class="separador"></div>
+
+      <label for="input-code">Codigo de sala</label>
+      <input id="input-code" type="text" maxlength="5" placeholder="ABCDE" style="text-transform:uppercase;">
+      <button id="btn-unirse" class="boton-accion">Unirse a Sala</button>
+
+      <p id="menu-error" class="linea-error"></p>
+    </div>
+  </section>
+
+  <!-- ===================== PANTALLA: ESPERA ===================== -->
+  <section id="pantalla-espera" class="pantalla" style="display:none;">
+    <h1>Sala creada</h1>
+    <p>Comparte este codigo con la otra persona:</p>
+    <div class="codigo-grande" id="codigo-mostrado">-----</div>
+    <button id="btn-copiar" class="boton-accion">Copiar codigo</button>
+    <p class="esperando">Esperando al Jugador 2...</p>
+  </section>
+
+  <!-- ===================== PANTALLA: JUEGO ===================== -->
+  <section id="pantalla-juego" class="pantalla" style="display:none;">
+
+    <div id="barra-superior">
+      <span id="etiqueta-sala">Sala: <b id="codigo-en-juego">-----</b></span>
+      <button id="btn-exit" class="boton-exit">Exit</button>
+    </div>
+
+    <div id="linea-coordenadas">
+      <span id="lbl-x" class="lbl-coord">X=</span>
+      <span id="lbl-y" class="lbl-coord">Y=</span>
+      <span id="lbl-z" class="lbl-coord">Z=</span>
+    </div>
+
+    <p id="linea-estado"></p>
+
+    <div id="tablero"></div>
+
+    <p id="linea-turno"></p>
+  </section>
+
+  <!-- Modal simple para reemplazar messagebox -->
+  <div id="modal-fondo" style="display:none;">
+    <div id="modal-caja">
+      <p id="modal-texto"></p>
+      <div id="modal-botones"></div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "tictactoe3d-node",
+  "version": "1.0.0",
+  "description": "Tic Tac Toe 3D multijugador convertido de Python/Flask a Node.js/Express.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
